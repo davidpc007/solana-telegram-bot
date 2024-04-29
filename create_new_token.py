@@ -203,7 +203,6 @@ def name_token(token_name, symbol, uri, token, payer, GAS_PRICE):
     return txn
 
 
-
 #------------------create token------------------
 def get_payer(pubkey):
     payer = Keypair.from_bytes(base58.b58decode(pubkey))
@@ -256,6 +255,7 @@ def create_and_mint_to_account(solana_api_client, mint_amount, mint_decimals, pa
     associated_token_address, associated_token_account_Instructions = get_token_account(solana_api_client, payer.pubkey(), mint)
     print("[INF] MOTHER WALLET: {}".format(payer.pubkey()))
     print("[INF] Associated Token Account: {}".format(associated_token_address))
+    
     """2.2  Mint to account instruction"""
     mint_to_account_Instructions = mint_to_account_instructions(mint_amount, associated_token_address, mint, payer.pubkey(), payer)
     
@@ -307,8 +307,6 @@ async def clean(solana_client):
 	token_accounts = solana_client.get_token_accounts_by_owner_json_parsed(payer.pubkey(),TokenAccountOpts(program_id=programid_of_token)).value
 	#asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 	await asyncio.gather(*(delete_account(account, payer) for account in token_accounts))
-asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-asyncio.run(clean(solana_client))
 
 
 def make_simulate_pool_info_instruction(accounts, mint, ctx):
@@ -434,4 +432,3 @@ def main():
     
 if __name__ == "__main__":
     main()
-
